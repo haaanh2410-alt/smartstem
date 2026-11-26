@@ -282,7 +282,7 @@ return sendJson(res, 400, { success: false, message: "Mã thiết bị đã tồ
 throw err;
 }
 }
-const deviceEditMatch = pathname.match(/^/api/devices/(\d+)$/);
+const deviceEditMatch = pathname.match(/^\/api\/devices\/(\d+)$/);
 if (deviceEditMatch && method === "PUT") {
 const deviceId = Number(deviceEditMatch[1]);
 const { name, category, locker_id, quantity, available, status, description } = await parseBody(req);
