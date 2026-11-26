@@ -314,7 +314,7 @@ const { rows } = await db.query(
 );
 return sendJson(res, 200, { success: true, device: rows, message: `Đã ghi nhận mượn thiết bị cho ${borrower}` });
 }
-const deviceReturnMatch = pathname.match(/^/api/devices/(\d+)/return$/);
+const deviceReturnMatch = pathname.match(/^\/api\/devices\/(\d+)\/return$/);
 if (deviceReturnMatch && method === "POST") {
 const deviceId = Number(deviceReturnMatch[1]);
 const dev = (await db.query("SELECT * FROM devices WHERE id = $1", [deviceId])).rows[0];
