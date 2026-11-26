@@ -340,8 +340,7 @@ rows.forEach(r => {
 let periods = "";
 try { periods = JSON.parse(r.periods).join("; "); } catch { periods = r.periods; }
 const sessionLabel = r.session === "morning" ? "Buổi sáng" : "Buổi chiều";
-csvContent += "${r.id}","${r.name}","${r.class_name}","${r.date}","${sessionLabel}","${periods}","${r.purpose}","${r.status}","${r.created_at}"\n;
-});
+csvContent += `"${r.id}","${r.name}","${r.class_name}","${r.date}","${sessionLabel}","${periods}","${r.purpose}","${r.status}","${r.created_at}"\n`;
 } else if (type === "devices") {
 csvContent += "Mã TB,Phân loại,Thuộc mã bộ,Tên thiết bị,Danh mục,Vị trí hộc tủ,Tổng số lượng,Khả dụng,Đơn vị,Trạng thái,Người đang mượn,Ngày mượn\n";
 const { rows } = await db.query("SELECT * FROM devices ORDER BY id ASC");
