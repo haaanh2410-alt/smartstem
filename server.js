@@ -341,29 +341,30 @@ let periods = "";
 try { periods = JSON.parse(r.periods).join("; "); } catch { periods = r.periods; }
 const sessionLabel = r.session === "morning" ? "Buổi sáng" : "Buổi chiều";
 csvContent += `"${r.id}","${r.name}","${r.class_name}","${r.date}","${sessionLabel}","${periods}","${r.purpose}","${r.status}","${r.created_at}"\n`;
+});
 } else if (type === "devices") {
 csvContent += "Mã TB,Phân loại,Thuộc mã bộ,Tên thiết bị,Danh mục,Vị trí hộc tủ,Tổng số lượng,Khả dụng,Đơn vị,Trạng thái,Người đang mượn,Ngày mượn\n";
 const { rows } = await db.query("SELECT * FROM devices ORDER BY id ASC");
 rows.forEach(r => {
-csvContent += "${r.code}","${r.type || ''}","${r.parent_code || ''}","${r.name}","${r.category || ''}","${r.locker_id || ''}","${r.quantity}","${r.available}","${r.unit || ''}","${r.status}","${r.borrower || ''}","${r.borrow_date || ''}"\n;
+csvContent += `"${r.code}","${r.type || ''}","${r.parent_code || ''}","${r.name}","${r.category || ''}","${r.locker_id || ''}","${r.quantity}","${r.available}","${r.unit || ''}","${r.status}","${r.borrower || ''}","${r.borrow_date || ''}"\n`;
 });
 } else if (type === "locker-logs") {
 csvContent += "ID,Hộc tủ,Sự kiện,Nguồn,Thời gian,Ngày\n";
 const { rows } = await db.query("SELECT * FROM locker_logs ORDER BY id DESC");
 rows.forEach(r => {
-csvContent += "${r.id}","${r.locker_name}","${r.event}","${r.source}","${r.time}","${r.date}"\n;
+csvContent += `"${r.id}","${r.locker_name}","${r.event}","${r.source}","${r.time}","${r.date}"\n`;
 });
 } else if (type === "entry-logs") {
 csvContent += "ID,Thời gian,Ngày,Hướng,Mô tả,Số người,Camera\n";
 const { rows } = await db.query("SELECT * FROM entry_logs ORDER BY id DESC");
 rows.forEach(r => {
 const dir = r.direction === "in" ? "Đi vào" : "Đi ra";
-csvContent += "${r.id}","${r.time}","${r.date}","${dir}","${r.label}","${r.count}","${r.camera}"\n;
+csvContent += `"${r.id}","${r.time}","${r.date}","${dir}","${r.label}","${r.count}","${r.camera}"\n`;
 });
 }
 res.writeHead(200, {
 "Content-Type": "text/csv; charset=utf-8",
-"Content-Disposition": attachment; filename="smart_stem_${type}_${Date.now()}.csv",
+"Content-Disposition": `attachment; filename="smart_stem_${type}_${Date.now()}.csv"`,
 "Access-Control-Allow-Origin": "*"
 });
 return res.end(csvContent);
@@ -387,13 +388,13 @@ const mimeTypes = {
 res.writeHead(200, { "Content-Type": mimeTypes[ext] || "application/octet-stream" });
 return fs.createReadStream(filePath).pipe(res);
 }
-sendJson(res, 404, { success: false, message: Endpoint ${pathname} không tồn tại });
+sendJson(res, 404, { success: false, message: `Endpoint ${pathname} không tồn tại` });
 } catch (error) {
 console.error("Server Error:", error);
 sendJson(res, 500, { success: false, message: "Lỗi máy chủ nội bộ", error: error.message });
 }
 });
 server.listen(PORT, "0.0.0.0", () => {
-console.log([Smart STEM Backend] Server dang chay tai: http://localhost:${PORT});
-console.log([Smart STEM Backend] Ket noi du lieu dam may: Supabase PostgreSQL);
+console.log(`[Smart STEM Backend] Server dang chay tai: http://localhost:${PORT}`);
+console.log(`[Smart STEM Backend] Ket noi du lieu dam may: Supabase PostgreSQL`);
 });
