@@ -287,7 +287,7 @@ if (deviceEditMatch && method === "PUT") {
 const deviceId = Number(deviceEditMatch[1]);
 const { name, category, locker_id, quantity, available, status, description } = await parseBody(req);
 const { rows } = await db.query(
-UPDATE devices SET name = COALESCE($1, name), category = COALESCE($2, category), locker_id = COALESCE($3, locker_id), quantity = COALESCE($4, quantity), available = COALESCE($5, available), status = COALESCE($6, status), description = COALESCE($7, description) WHERE id = $8 RETURNING *,
+"UPDATE devices SET name = COALESCE($1, name), category = COALESCE($2, category), locker_id = COALESCE($3, locker_id), quantity = COALESCE($4, quantity), available = COALESCE($5, available), status = COALESCE($6, status), description = COALESCE($7, description) WHERE id = $8 RETURNING *",
 [name, category, locker_id, quantity, available, status, description, deviceId]
 );
 return sendJson(res, 200, { success: true, device: rows[0], message: "Đã cập nhật thiết bị" });
@@ -297,7 +297,7 @@ const deviceId = Number(deviceEditMatch[1]);
 await db.query("DELETE FROM devices WHERE id = $1", [deviceId]);
 return sendJson(res, 200, { success: true, message: "Đã xóa thiết bị khỏi danh mục" });
 }
-const deviceBorrowMatch = pathname.match(/^/api/devices/(\d+)/borrow$/);
+const deviceBorrowMatch = pathname.match(/^\/api\/devices\/(\d+)\/borrow$/);
 if (deviceBorrowMatch && method === "POST") {
 const deviceId = Number(deviceBorrowMatch[1]);
 const { borrower } = await parseBody(req);
