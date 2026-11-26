@@ -312,7 +312,7 @@ const { rows } = await db.query(
 "UPDATE devices SET available = $1, status = $2, borrower = $3, borrow_date = $4 WHERE id = $5 RETURNING *",
 [newAvailable, newStatus, borrower, today, deviceId]
 );
-return sendJson(res, 200, { success: true, device: rows[0], message: Đã ghi nhận mượn thiết bị cho ${borrower} });
+return sendJson(res, 200, { success: true, device: rows, message: `Đã ghi nhận mượn thiết bị cho ${borrower}` });
 }
 const deviceReturnMatch = pathname.match(/^/api/devices/(\d+)/return$/);
 if (deviceReturnMatch && method === "POST") {
